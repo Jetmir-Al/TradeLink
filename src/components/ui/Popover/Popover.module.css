@@ -1,0 +1,30 @@
+.content {
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    width: 280px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    z-index: 50;
+    animation: popoverFade 150ms ease-out;
+}
+
+.content:focus {
+    outline: none;
+}
+
+.arrow {
+    fill: var(--bg-surface);
+}
+
+@keyframes popoverFade {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
