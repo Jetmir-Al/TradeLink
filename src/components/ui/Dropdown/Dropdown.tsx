@@ -1,6 +1,6 @@
 import React from 'react';
 import * as DropdownPrimitive from '@radix-ui/react-dropdown-menu';
-import styles from './Dropdown.module.css';
+import styles from '../styles/Dropdown.module.css';
 
 export const DropdownMenu = DropdownPrimitive.Root;
 export const DropdownMenuTrigger = DropdownPrimitive.Trigger;

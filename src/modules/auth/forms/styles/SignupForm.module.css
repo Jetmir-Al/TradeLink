@@ -1,0 +1,47 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.passwordBlock {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-2xs);
+}
+
+.actionsRow {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-xs);
+}
+
+.primaryAction {
+    min-width: 0;
+}
+
+.note {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    text-align: center;
+    line-height: var(--line-height-body);
+}
+
+@media (max-width: 640px) {
+    .actionsRow {
+        grid-template-columns: 1fr;
+    }
+}

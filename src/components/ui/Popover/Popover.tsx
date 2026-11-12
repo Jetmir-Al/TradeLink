@@ -1,6 +1,6 @@
 import React from 'react';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
-import styles from './Popover.module.css';
+import styles from '../styles/Popover.module.css';
 
 export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;

@@ -1,0 +1,111 @@
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    background-color: var(--bg-app);
+}
+
+.formSide {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: var(--space-lg) var(--space-xl);
+}
+
+.formTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.markTile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.02em;
+}
+
+.markWord {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+}
+
+.topActions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.formArea {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl) 0;
+}
+
+.formArea>* {
+    width: 100%;
+    max-width: 30rem;
+}
+
+.legal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.legalDot {
+    width: 3px;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+    opacity: 0.6;
+}
+
+@media (min-width: 1024px) {
+    .layout {
+        grid-template-columns: minmax(24rem, 42%) 1fr;
+    }
+
+    .formSide {
+        padding: var(--space-xl) var(--space-2xl);
+    }
+}
+
+@media (max-width: 640px) {
+    .formSide {
+        padding: var(--space-md);
+        min-height: 100dvh;
+    }
+
+    .formArea {
+        padding: var(--space-lg) 0;
+    }
+
+    .topActions {
+        font-size: var(--font-size-xs);
+    }
+}

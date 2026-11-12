@@ -1,0 +1,23 @@
+.topHint {
+    color: var(--text-muted);
+}
+
+.footerText {
+    color: var(--text-muted);
+}
+
+.footerLink {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+}
+
+.footerLink:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+}
+
+.footerMuted {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}

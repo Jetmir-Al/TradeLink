@@ -1,0 +1,107 @@
+.banner {
+    display: grid;
+    grid-template-columns: 1.375rem 1fr;
+    align-items: start;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface-hover);
+}
+
+.glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: var(--radius-full);
+    border: 1px solid currentColor;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+    min-width: 0;
+}
+
+.title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.message {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    line-height: var(--line-height-body);
+}
+
+.action {
+    margin-top: var(--space-2xs);
+    font-size: var(--font-size-sm);
+}
+
+.info {
+    background-color: var(--status-info-bg);
+    border-color: var(--status-info-border);
+    color: var(--status-info-text);
+}
+
+.info .title {
+    color: var(--status-info-text);
+}
+
+.info .message {
+    color: var(--status-info-text);
+    opacity: 0.9;
+}
+
+.warning {
+    background-color: var(--status-warning-bg);
+    border-color: var(--status-warning-border);
+    color: var(--status-warning-text);
+}
+
+.warning .title {
+    color: var(--status-warning-text);
+}
+
+.warning .message {
+    color: var(--status-warning-text);
+    opacity: 0.9;
+}
+
+.danger {
+    background-color: var(--status-danger-bg);
+    border-color: var(--status-danger-border);
+    color: var(--status-danger-text);
+}
+
+.danger .title {
+    color: var(--status-danger-text);
+}
+
+.danger .message {
+    color: var(--status-danger-text);
+    opacity: 0.9;
+}
+
+.success {
+    background-color: var(--status-success-bg);
+    border-color: var(--status-success-border);
+    color: var(--status-success-text);
+}
+
+.success .title {
+    color: var(--status-success-text);
+}
+
+.success .message {
+    color: var(--status-success-text);
+    opacity: 0.9;
+}
