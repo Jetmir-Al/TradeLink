@@ -330,21 +330,32 @@ button {
     font-weight: var(--font-weight-medium);
 }
 
-/* Custom Scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color-hover) transparent;
+}
+
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg-app);
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--border-color-strong);
+    background-color: var(--border-color-hover);
     border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    background-clip: content-box;
+    transition: background-color 0.15s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-muted);
+    background-color: var(--text-subtle);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
 }

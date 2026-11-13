@@ -1,0 +1,96 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    height: 3.75rem;
+    padding: 0 var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-surface);
+    flex-shrink: 0;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+.drawerTrigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.drawerTrigger:hover {
+    border-color: var(--border-color-strong);
+    background-color: var(--bg-surface-hover);
+    color: var(--text-main);
+}
+
+.crumbNav {
+    min-width: 0;
+}
+
+.crumbs {
+    display: flex;
+    align-items: baseline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.crumbRoot {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    white-space: nowrap;
+}
+
+.crumbCurrent {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.crumbCurrent::before {
+    content: "/";
+    margin: 0 var(--space-2xs);
+    color: var(--text-subtle);
+}
+
+.center {
+    display: none;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-left: auto;
+}
+
+@media (min-width: 48rem) {
+    .drawerTrigger {
+        display: none;
+    }
+
+    .center {
+        display: flex;
+    }
+}

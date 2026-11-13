@@ -1,0 +1,23 @@
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-muted);
+}
+
+.toggle:hover {
+    border-color: var(--border-color);
+    background-color: var(--bg-surface-hover);
+    color: var(--text-main);
+}
+
+.toggle[aria-pressed="true"] {
+    border-color: var(--border-color-strong);
+    background-color: var(--bg-surface-hover);
+    color: var(--text-main);
+}

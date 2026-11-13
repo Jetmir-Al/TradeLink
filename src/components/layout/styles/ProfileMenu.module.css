@@ -1,0 +1,102 @@
+.trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 2.125rem;
+    padding: 0 var(--space-2xs) 0 var(--space-2xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-main);
+}
+
+.trigger:hover,
+.trigger[data-state="open"] {
+    border-color: var(--border-color);
+    background-color: var(--bg-surface-hover);
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: var(--text-inverse);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    flex-shrink: 0;
+}
+
+.identity {
+    display: none;
+    flex-direction: column;
+    min-width: 0;
+    text-align: left;
+}
+
+.name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+}
+
+.role {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+}
+
+.chevron {
+    display: none;
+    color: var(--text-subtle);
+    flex-shrink: 0;
+}
+
+.content {
+    width: max-content;
+    max-width: 22rem;
+}
+
+.orgLabel {
+    white-space: nowrap;
+}
+
+.item {
+    gap: var(--space-xs);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.itemIcon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.item[data-highlighted] .itemIcon {
+    color: var(--color-accent);
+}
+
+.note {
+    margin: var(--space-2xs) 0 0;
+    padding: var(--space-2xs) var(--space-sm) 0;
+    border-top: 1px solid var(--border-color);
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+    .identity {
+        display: flex;
+    }
+
+    .chevron {
+        display: inline-flex;
+    }
+}

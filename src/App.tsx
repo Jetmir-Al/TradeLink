@@ -1,4 +1,6 @@
-import { Route, BrowserRouter as Router, Routes } from "react-router"
+import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router"
+import AppLayout from "./components/layout/AppLayout/AppLayout"
+import WorkspaceSection from "./components/layout/WorkspaceSection/WorkspaceSection"
 import LoginPage from "./modules/auth/pages/LoginPage"
 import NotFoundPage from "./modules/auth/pages/NotFoundPage"
 import SignupPage from "./modules/auth/pages/SignupPage"
@@ -10,7 +12,17 @@ function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<SignupPage />} />
-        <Route path="/" element={<div>helllo</div>} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+        <Route element={<AppLayout />}>
+          <Route path="dashboard" element={<WorkspaceSection />} />
+          <Route path="catalog" element={<WorkspaceSection />} />
+          <Route path="quick-order" element={<WorkspaceSection />} />
+          <Route path="purchase-orders" element={<WorkspaceSection />} />
+          <Route path="suppliers" element={<WorkspaceSection />} />
+          <Route path="invoices" element={<WorkspaceSection />} />
+        </Route>
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>

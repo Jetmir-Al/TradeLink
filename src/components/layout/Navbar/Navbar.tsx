@@ -1,0 +1,58 @@
+import { useLocation } from 'react-router';
+import { getPageMeta } from '../navConfig';
+import { IconMenu, IconPlus } from '../NavIcons';
+import Button from '../../ui/Button/Button';
+import GlobalSearch from './GlobalSearch';
+import NotificationsPopover from './NotificationsPopover';
+import ProfileMenu from './ProfileMenu';
+import ThemeToggle from './ThemeToggle';
+import styles from '../styles/Navbar.module.css';
+
+export type NavbarProps = {
+    onOpenDrawer: () => void;
+};
+
+const Navbar = ({ onOpenDrawer }: NavbarProps) => {
+    const { pathname } = useLocation();
+    const meta = getPageMeta(pathname);
+
+    return (
+        <header className={styles.navbar}>
+            <div className={styles.left}>
+                <button
+                    type="button"
+                    className={styles.drawerTrigger}
+                    onClick={onOpenDrawer}
+                    aria-label="Open navigation"
+                    title="Open navigation"
+                >
+                    <IconMenu size={20} />
+                </button>
+                <nav aria-label="Breadcrumb" className={styles.crumbNav}>
+                    <ol className={styles.crumbs}>
+                        <li className={styles.crumbRoot}>Workspace</li>
+                        <li className={styles.crumbCurrent} aria-current="page">
+                            {meta.label}
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div className={styles.center}>
+                <GlobalSearch />
+            </div>
+
+            <div className={styles.right}>
+                <Button variant="primary" size="sm" data-placeholder="true">
+                    <IconPlus size={18} />
+                    New Order
+                </Button>
+                <NotificationsPopover />
+                <ThemeToggle />
+                <ProfileMenu />
+            </div>
+        </header>
+    );
+};
+
+export default Navbar;
