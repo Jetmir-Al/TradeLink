@@ -22,7 +22,7 @@ const CheckboxField = ({ label, description, error, id, className, required = fa
                     type="checkbox"
                     required={required}
                     className={styles.checkbox}
-                    aria-invalid={error ? true : undefined}
+                    aria-invalid={error ? 'true' : 'false'}
                     aria-describedby={describedBy}
                     {...inputProps}
                 />

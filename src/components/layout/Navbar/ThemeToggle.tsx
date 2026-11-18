@@ -4,25 +4,73 @@ import styles from '../styles/ThemeToggle.module.css';
 
 export type ThemeName = 'dark' | 'light';
 
-const preferredTheme = (): ThemeName => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'light';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const STORAGE_KEY = 'tradelink-color-scheme';
+
+const systemTheme = (): ThemeName =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+const readOverride = (): ThemeName | null => {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return stored === 'light' || stored === 'dark' ? stored : null;
+    } catch {
+        return null;
+    }
 };
 
 const ThemeToggle = () => {
-    const [theme, setTheme] = useState<ThemeName>(preferredTheme);
+    const [override, setOverride] = useState<ThemeName | null>(readOverride);
+    const [system, setSystem] = useState<ThemeName>(systemTheme);
 
     useEffect(() => {
-        document.documentElement.dataset.theme = theme;
-    }, [theme]);
+        const query = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = (event: MediaQueryListEvent) => setSystem(event.matches ? 'dark' : 'light');
+        query.addEventListener('change', onChange);
+        return () => query.removeEventListener('change', onChange);
+    }, []);
 
-    const isDark = theme === 'dark';
+    useEffect(() => {
+        const onStorage = (event: StorageEvent) => {
+            if (event.key === STORAGE_KEY) setOverride(readOverride());
+        };
+        window.addEventListener('storage', onStorage);
+        return () => window.removeEventListener('storage', onStorage);
+    }, []);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        if (override) root.dataset.theme = override;
+        else delete root.dataset.theme;
+    }, [override]);
+
+    const resolved: ThemeName = override ?? system;
+    const isDark = resolved === 'dark';
+
+    const toggle = () => {
+        const target: ThemeName = isDark ? 'light' : 'dark';
+        // Toggling back to the system scheme clears the override instead of pinning it.
+        if (target === systemTheme()) {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch {
+                /* storage unavailable: still follow the system scheme */
+            }
+            setOverride(null);
+        } else {
+            try {
+                localStorage.setItem(STORAGE_KEY, target);
+            } catch {
+                /* storage unavailable: override applies for this session only */
+            }
+            setOverride(target);
+        }
+    };
 
     return (
         <button
             type="button"
             className={styles.toggle}
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            onClick={toggle}
             aria-pressed={isDark}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}

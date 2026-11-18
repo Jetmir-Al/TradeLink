@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { getPageMeta } from '../navConfig';
 import { IconMenu, IconPlus } from '../NavIcons';
 import Button from '../../ui/Button/Button';
@@ -28,11 +28,17 @@ const Navbar = ({ onOpenDrawer }: NavbarProps) => {
                 >
                     <IconMenu size={20} />
                 </button>
-                <nav aria-label="Breadcrumb" className={styles.crumbNav}>
+                <nav aria-label="Breadcrumbs" className={styles.crumbNav}>
                     <ol className={styles.crumbs}>
-                        <li className={styles.crumbRoot}>Workspace</li>
-                        <li className={styles.crumbCurrent} aria-current="page">
-                            {meta.label}
+                        <li className={styles.crumbRoot}>
+                            <Link to="/dashboard" className={styles.crumbLink}>
+                                Workspace
+                            </Link>
+                        </li>
+                        <li className={styles.crumbCurrent}>
+                            <Link to={pathname} className={styles.crumbLink} aria-current="page">
+                                {meta.label}
+                            </Link>
                         </li>
                     </ol>
                 </nav>

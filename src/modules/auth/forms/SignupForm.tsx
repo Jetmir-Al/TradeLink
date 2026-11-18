@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { ChangeEvent, FormEvent } from 'react';
 import Button from '../../../components/ui/Button/Button';
 import AuthTabs from '../components/AuthTabs';
@@ -75,8 +76,14 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
         setNotice(undefined);
     };
 
+    const focusFirstInvalid = (form: HTMLFormElement, errs: FieldErrors<keyof SignupValues>) => {
+        const firstKey = Object.keys(errs)[0];
+        if (firstKey) form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+    };
+
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        const form = event.currentTarget;
         const nextErrors = validateSignup(values);
 
         if (activeTab === 'entity') {
@@ -85,7 +92,8 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                 if (nextErrors[key]) entityErrors[key] = nextErrors[key];
             });
             if (hasErrors(entityErrors)) {
-                setErrors(entityErrors);
+                flushSync(() => setErrors(entityErrors));
+                focusFirstInvalid(form, entityErrors);
                 return;
             }
             setErrors({});
@@ -94,15 +102,21 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
             return;
         }
 
-        setErrors(nextErrors);
         if (hasErrors(nextErrors)) {
-            if (ENTITY_KEYS.some((key) => nextErrors[key])) {
-                changeTab('entity');
-                setNotice('Some business entity details are no longer valid. Fix the highlighted fields to continue.');
-            }
+            const entityInvalid = ENTITY_KEYS.some((key) => nextErrors[key]);
+            // Commit errors and any tab switch before focusing, so the target field is mounted.
+            flushSync(() => {
+                setErrors(nextErrors);
+                if (entityInvalid) {
+                    setActiveTab('entity');
+                    setNotice('Some business entity details are no longer valid. Fix the highlighted fields to continue.');
+                }
+            });
+            focusFirstInvalid(form, nextErrors);
             return;
         }
 
+        setErrors({});
         setSubmitting(true);
         window.clearTimeout(timerRef.current);
         timerRef.current = window.setTimeout(() => {
@@ -144,6 +158,7 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                     label="Registered company name"
                     name="companyName"
                     autoComplete="organization"
+                    enterKeyHint="next"
                     placeholder="Northwind Wholesale B.V."
                     value={values.companyName}
                     error={errors.companyName}
@@ -157,6 +172,9 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                     name="taxId"
                     mono
                     spellCheck={false}
+                    autoCorrect="off"
+                    autoCapitalize="characters"
+                    enterKeyHint="next"
                     placeholder="NL00210957999B01"
                     value={values.taxId}
                     error={errors.taxId}
@@ -203,6 +221,7 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                     label="Full name"
                     name="fullName"
                     autoComplete="name"
+                    enterKeyHint="next"
                     placeholder="Ana Kovač"
                     value={values.fullName}
                     error={errors.fullName}
@@ -215,7 +234,9 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                     name="email"
                     type="email"
                     inputMode="email"
-                    autoComplete="email"
+                    autoComplete="username"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     placeholder="ana@northwind.eu"
                     value={values.email}
                     error={errors.email}
@@ -229,6 +250,7 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                         label="Password"
                         name="password"
                         autoComplete="new-password"
+                        enterKeyHint="next"
                         placeholder="Create a corporate password"
                         value={values.password}
                         error={errors.password}
@@ -242,6 +264,7 @@ const SignupForm = ({ onRegistered }: SignupFormProps) => {
                     label="Confirm password"
                     name="confirmPassword"
                     autoComplete="new-password"
+                    enterKeyHint="done"
                     placeholder="Repeat password"
                     value={values.confirmPassword}
                     error={errors.confirmPassword}

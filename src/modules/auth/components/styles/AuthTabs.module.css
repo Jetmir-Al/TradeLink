@@ -15,6 +15,7 @@
 }
 
 .tab {
+    position: relative;
     display: grid;
     grid-template-columns: 1.75rem 1fr;
     align-items: center;
@@ -37,11 +38,19 @@
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
-.tabActive,
-.tabActive:hover:not(:disabled) {
+.tab[aria-selected="true"],
+.tab[aria-selected="true"]:hover:not(:disabled) {
     background-color: var(--bg-surface);
     border-color: var(--border-color);
     box-shadow: var(--shadow-sm);
+}
+
+/* Underline is the selected shape cue: forced-colors mode strips background and box-shadow */
+.tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--space-sm) var(--space-2xs);
+    border-block-end: 2px solid var(--color-accent);
 }
 
 .tab:disabled {
@@ -65,16 +74,16 @@
     line-height: 1;
 }
 
-.tabActive .step {
+.tab[aria-selected="true"] .step {
     border-color: var(--color-accent);
     color: var(--color-accent);
     background-color: var(--color-primary-light);
 }
 
-.tabDone .step {
+.tab.tabDone .step {
     border-color: var(--status-success-border);
     background-color: var(--status-success-text);
-    color: #ffffff;
+    color: var(--text-inverse);
 }
 
 .text {

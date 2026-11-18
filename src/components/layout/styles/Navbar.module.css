@@ -44,29 +44,55 @@
 
 .crumbs {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+.crumbRoot,
+.crumbCurrent {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
 .crumbRoot {
     font-size: var(--font-size-xs);
-    color: var(--text-subtle);
-    white-space: nowrap;
 }
 
 .crumbCurrent {
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+}
+
+.crumbLink {
+    color: var(--text-subtle);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+}
+
+.crumbLink:hover {
     color: var(--text-main);
-    white-space: nowrap;
+    text-decoration: underline;
+}
+
+.crumbLink:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    color: var(--text-main);
+}
+
+.crumbCurrent .crumbLink {
+    min-width: 0;
     overflow: hidden;
+    color: var(--text-main);
+    font-weight: var(--font-weight-semibold);
     text-overflow: ellipsis;
 }
 
 .crumbCurrent::before {
-    content: "/";
+    content: "/" / "";
     margin: 0 var(--space-2xs);
     color: var(--text-subtle);
 }

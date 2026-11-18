@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { ChangeEvent, FormEvent } from 'react';
 import Button from '../../../components/ui/Button/Button';
 import CheckboxField from '../../../components/ui/CheckboxField/CheckboxField';
@@ -47,10 +48,17 @@ const LoginForm = ({ defaultEmail = '' }: LoginFormProps) => {
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        const form = event.currentTarget;
         const nextErrors = validateLogin(values);
-        setErrors(nextErrors);
-        if (hasErrors(nextErrors)) return;
+        if (hasErrors(nextErrors)) {
+            // noValidate skips the browser's own focus jump, so move focus to the first invalid field.
+            flushSync(() => setErrors(nextErrors));
+            const firstKey = Object.keys(nextErrors)[0];
+            form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+            return;
+        }
 
+        setErrors({});
         setSubmitState('checking');
         window.clearTimeout(timerRef.current);
         timerRef.current = window.setTimeout(() => setSubmitState('verified'), 900);
@@ -75,6 +83,8 @@ const LoginForm = ({ defaultEmail = '' }: LoginFormProps) => {
                     type="email"
                     inputMode="email"
                     autoComplete="username"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     placeholder="name@company.com"
                     value={values.email}
                     error={errors.email}
@@ -86,6 +96,7 @@ const LoginForm = ({ defaultEmail = '' }: LoginFormProps) => {
                     label="Password"
                     name="password"
                     autoComplete="current-password"
+                    enterKeyHint="done"
                     placeholder="Enter your password"
                     value={values.password}
                     error={errors.password}

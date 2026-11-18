@@ -69,7 +69,7 @@ const SelectField = ({
                     id={selectId}
                     required={required}
                     value={value}
-                    aria-invalid={error ? true : undefined}
+                    aria-invalid={error ? 'true' : 'false'}
                     aria-describedby={describedBy || undefined}
                     className={styles.select}
                     {...selectProps}

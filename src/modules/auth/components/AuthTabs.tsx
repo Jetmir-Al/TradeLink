@@ -73,11 +73,10 @@ function AuthTabs<T extends string>({ tabs, activeId, onChange, children }: Auth
                             id={`${baseId}-tab-${tab.id}`}
                             type="button"
                             role="tab"
-                            className={[styles.tab, isActive ? styles.tabActive : '', tab.completed ? styles.tabDone : '']
+                            className={[styles.tab, tab.completed ? styles.tabDone : '']
                                 .filter(Boolean)
                                 .join(' ')}
                             aria-selected={isActive}
-                            aria-controls={`${baseId}-panel-${tab.id}`}
                             tabIndex={isActive ? 0 : -1}
                             disabled={tab.locked}
                             onClick={() => onChange(tab.id)}

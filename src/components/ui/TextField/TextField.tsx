@@ -60,7 +60,7 @@ const TextField = ({
                 <input
                     id={inputId}
                     required={required}
-                    aria-invalid={error ? true : undefined}
+                    aria-invalid={error ? 'true' : 'false'}
                     aria-describedby={describedBy || undefined}
                     className={[styles.input, mono ? styles.mono : ''].filter(Boolean).join(' ')}
                     {...inputProps}
