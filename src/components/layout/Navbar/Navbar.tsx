@@ -49,9 +49,11 @@ const Navbar = ({ onOpenDrawer }: NavbarProps) => {
             </div>
 
             <div className={styles.right}>
-                <Button variant="primary" size="sm" data-placeholder="true">
-                    <IconPlus size={18} />
-                    New Order
+                <Button asChild variant="primary" size="sm">
+                    <Link to="/quick-order">
+                        <IconPlus size={18} />
+                        New Order
+                    </Link>
                 </Button>
                 <NotificationsPopover />
                 <ThemeToggle />

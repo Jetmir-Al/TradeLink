@@ -16,8 +16,8 @@ DrawerTitle.displayName = DrawerPrimitive.Title.displayName;
 
 export const DrawerContent = React.forwardRef<
     HTMLDivElement,
-    React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content> & { side?: 'left' | 'right' }
->(({ children, className, side = 'left', ...props }, ref) => (
+    React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content> & { side?: 'left' | 'right'; closeLabel?: string }
+>(({ children, className, side = 'left', closeLabel = 'Close navigation', ...props }, ref) => (
     <DrawerPrimitive.Portal>
         <DrawerPrimitive.Overlay className={styles.overlay} />
         <DrawerPrimitive.Content
@@ -27,7 +27,7 @@ export const DrawerContent = React.forwardRef<
             {...props}
         >
             {children}
-            <DrawerPrimitive.Close className={styles.close} aria-label="Close navigation">
+            <DrawerPrimitive.Close className={styles.close} aria-label={closeLabel}>
                 ✕
             </DrawerPrimitive.Close>
         </DrawerPrimitive.Content>
