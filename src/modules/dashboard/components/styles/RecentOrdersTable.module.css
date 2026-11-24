@@ -1,0 +1,491 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    min-inline-size: 0;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.searchWrap {
+    position: relative;
+}
+
+.searchIcon {
+    position: absolute;
+    inset-inline-start: var(--space-xs);
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--text-subtle);
+    pointer-events: none;
+}
+
+.searchInput {
+    height: 2rem;
+    inline-size: 13rem;
+    max-inline-size: 100%;
+    padding-inline: calc(var(--space-xs) + 1.375rem) var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+}
+
+.searchInput::placeholder {
+    color: var(--text-subtle);
+}
+
+.searchInput:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.statusSelect {
+    height: 2rem;
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.statusSelect:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.tableScroll {
+    container-type: inline-size scroll-state;
+    container-name: po-table;
+    max-block-size: 26rem;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.tableScroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.tableScroll::before,
+.tableScroll::after {
+    content: '';
+    display: block;
+    position: sticky;
+    inset-inline: 0;
+    height: var(--space-md);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tableScroll::before {
+    top: 0;
+    margin-block-end: calc(-1 * var(--space-md));
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+.tableScroll::after {
+    bottom: 0;
+    margin-block-start: calc(-1 * var(--space-md));
+    background: linear-gradient(to top, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+@container po-table scroll-state(scrollable: block-start) {
+    .tableScroll::before {
+        opacity: 1;
+    }
+}
+
+@container po-table scroll-state(scrollable: block-end) {
+    .tableScroll::after {
+        opacity: 1;
+    }
+}
+
+@supports not (container-type: scroll-state) {
+    @supports (animation-timeline: scroll()) {
+        .tableScroll::before {
+            animation: poShadowTop linear both;
+            animation-timeline: scroll(block self);
+            animation-range: 0 3rem;
+        }
+
+        .tableScroll::after {
+            animation: poShadowBottom linear both;
+            animation-timeline: scroll(block self);
+            animation-range: calc(100% - 3rem) 100%;
+        }
+    }
+}
+
+@keyframes poShadowTop {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes poShadowBottom {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.table {
+    inline-size: 100%;
+    min-inline-size: 44rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--font-size-sm);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border-block-end: 1px solid var(--border-color);
+    padding: var(--grid-cell-padding);
+    white-space: nowrap;
+}
+
+.table thead th:has(> button) {
+    padding: 0;
+}
+
+.sortButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    padding: var(--grid-cell-padding);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sortButton:hover {
+    color: var(--text-main);
+}
+
+.sortButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+.sortNeutral {
+    color: var(--text-subtle);
+    flex-shrink: 0;
+}
+
+.sortActive {
+    display: none;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: rotate 0.15s ease;
+}
+
+.table thead th[aria-sort] .sortNeutral {
+    display: none;
+}
+
+.table thead th[aria-sort] .sortActive {
+    display: inline;
+}
+
+.table thead th[aria-sort='ascending'] .sortActive {
+    rotate: 180deg;
+}
+
+.table thead th[aria-sort] {
+    color: var(--color-accent);
+}
+
+.table tbody td,
+.table tbody th {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-align: start;
+    font-weight: var(--font-weight-normal);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+    border-block-end: none;
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+    background-color: var(--bg-surface-hover);
+}
+
+.numCol {
+    text-align: end !important;
+    white-space: nowrap;
+}
+
+.numCol .sortButton {
+    justify-content: flex-end;
+}
+
+.rowHead {
+    white-space: nowrap;
+}
+
+.poButton {
+    display: block;
+    padding: 0;
+    font: inherit;
+    color: var(--color-accent);
+    cursor: pointer;
+    text-align: start;
+}
+
+.poButton:hover {
+    text-decoration: underline;
+}
+
+.poButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.poDate {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    font-family: var(--font-family-sans);
+    font-weight: var(--font-weight-normal);
+}
+
+.supplier {
+    display: inline-block;
+    max-inline-size: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.actionsCell {
+    inline-size: 3rem;
+}
+
+.menuTrigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.menuTrigger:hover,
+.menuTrigger[data-state='open'] {
+    background-color: var(--bg-surface-active);
+    color: var(--text-main);
+}
+
+.menuTrigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.menuItem {
+    gap: var(--space-xs);
+}
+
+.emptyCell {
+    text-align: center !important;
+    padding: var(--space-xl) !important;
+}
+
+.emptyText {
+    color: var(--text-muted);
+    margin-block-end: var(--space-sm);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+}
+
+.count {
+    color: var(--text-muted);
+}
+
+.viewAll {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+}
+
+.viewAll:hover {
+    text-decoration: underline;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container po-table (width < 40rem) {
+    .table {
+        min-inline-size: 0;
+        --label-2: 'Supplier';
+        --label-3: 'Items';
+        --label-4: 'Total';
+        --label-5: 'Status';
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table,
+    .table tbody,
+    .table tbody tr,
+    .table tbody td,
+    .table tbody th {
+        display: block;
+    }
+
+    .table tbody tr {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        margin: var(--space-xs);
+        overflow: clip;
+    }
+
+    .table tbody th.rowHead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: var(--bg-surface);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody tr td:last-child {
+        border-block-end: none;
+    }
+
+    .table tbody tr:last-child th {
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody td:nth-child(2)::before {
+        content: var(--label-2) ': ';
+    }
+
+    .table tbody td:nth-child(3)::before {
+        content: var(--label-3) ': ';
+    }
+
+    .table tbody td:nth-child(4)::before {
+        content: var(--label-4) ': ';
+    }
+
+    .table tbody td:nth-child(5)::before {
+        content: var(--label-5) ': ';
+    }
+
+    .table tbody td::before {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+    }
+
+    .table tbody td.actionsCell {
+        inline-size: auto;
+        justify-content: flex-end;
+    }
+
+    .table tbody td.actionsCell::before {
+        content: none;
+    }
+
+    .table tbody td.emptyCell {
+        display: block;
+    }
+
+    .table tbody td.emptyCell::before {
+        content: none;
+    }
+
+    .supplier {
+        max-inline-size: 60%;
+    }
+}

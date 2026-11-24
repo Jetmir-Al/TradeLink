@@ -1,0 +1,117 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+}
+
+.cardHead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+}
+
+.title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.caption {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.rowHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+}
+
+.rowLabel {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-main);
+}
+
+.rowValue {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.track {
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-surface-active);
+    overflow: clip;
+}
+
+.fill {
+    display: block;
+    block-size: 100%;
+    inline-size: var(--bar-size);
+    border-radius: var(--radius-full);
+    transition: inline-size 0.4s ease;
+}
+
+.bearings {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+}
+
+.fasteners {
+    background: linear-gradient(90deg, var(--status-info-text), var(--color-primary));
+}
+
+.hydraulics {
+    background: linear-gradient(90deg, var(--status-warning-text), color-mix(in srgb, var(--status-warning-text) 55%, var(--status-danger-text)));
+}
+
+.safety {
+    background: linear-gradient(90deg, var(--status-success-text), color-mix(in srgb, var(--status-success-text) 55%, var(--status-info-text)));
+}
+
+.percent {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding-block-start: var(--space-sm);
+    border-block-start: 1px solid var(--border-color);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-muted);
+}
+
+.totalValue {
+    font-size: var(--font-size-base);
+    color: var(--text-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fill {
+        transition: none;
+    }
+}

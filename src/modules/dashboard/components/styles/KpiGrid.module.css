@@ -1,0 +1,129 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.cardHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+}
+
+.label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: var(--line-height-body);
+}
+
+.tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-light);
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.value {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    color: var(--text-main);
+}
+
+.valueUnit {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-muted);
+}
+
+.foot {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    line-height: var(--line-height-body);
+}
+
+.deltaGood {
+    color: var(--status-success-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+.splitWarning {
+    color: var(--status-warning-text);
+    font-weight: var(--font-weight-medium);
+}
+
+.splitInfo {
+    color: var(--status-info-text);
+    font-weight: var(--font-weight-medium);
+}
+
+.splitDivider {
+    margin-inline: var(--space-2xs);
+    color: var(--text-subtle);
+}
+
+/* Fully custom <progress> per the styled-progress guidance */
+.creditProgress {
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    inline-size: 100%;
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-surface-active);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.creditProgress::-webkit-progress-bar {
+    background: transparent;
+}
+
+.creditProgress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--color-accent), var(--status-info-text));
+    border-radius: var(--radius-full);
+    transition: inline-size 0.3s ease;
+}
+
+.creditProgress::-moz-progress-bar {
+    background: linear-gradient(90deg, var(--color-accent), var(--status-info-text));
+    border-radius: var(--radius-full);
+    transition: inline-size 0.3s ease;
+}
+
+@media (max-width: 64rem) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 40rem) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

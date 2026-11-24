@@ -4,6 +4,8 @@ import WorkspaceSection from "./components/layout/WorkspaceSection/WorkspaceSect
 import LoginPage from "./modules/auth/pages/LoginPage"
 import NotFoundPage from "./modules/auth/pages/NotFoundPage"
 import SignupPage from "./modules/auth/pages/SignupPage"
+import DashboardPage from "./modules/dashboard/pages/DashboardPage"
+import QuickOrderPage from "./modules/quick-order/pages/QuickOrderPage"
 
 function App() {
 
@@ -15,9 +17,9 @@ function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
         <Route element={<AppLayout />}>
-          <Route path="dashboard" element={<WorkspaceSection />} />
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route path="catalog" element={<WorkspaceSection />} />
-          <Route path="quick-order" element={<WorkspaceSection />} />
+          <Route path="quick-order" element={<QuickOrderPage />} />
           <Route path="purchase-orders" element={<WorkspaceSection />} />
           <Route path="suppliers" element={<WorkspaceSection />} />
           <Route path="invoices" element={<WorkspaceSection />} />
