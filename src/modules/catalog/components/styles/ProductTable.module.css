@@ -1,0 +1,433 @@
+.tableScroll {
+    container-type: inline-size scroll-state;
+    container-name: catalog-table;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+}
+
+.tableScroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.tableScroll::before,
+.tableScroll::after {
+    content: '';
+    display: block;
+    position: sticky;
+    inset-inline: 0;
+    height: var(--space-md);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tableScroll::before {
+    top: 0;
+    margin-block-end: calc(-1 * var(--space-md));
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+.tableScroll::after {
+    bottom: 0;
+    margin-block-start: calc(-1 * var(--space-md));
+    background: linear-gradient(to top, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+@container catalog-table scroll-state(scrollable: block-start) {
+    .tableScroll::before {
+        opacity: 1;
+    }
+}
+
+@container catalog-table scroll-state(scrollable: block-end) {
+    .tableScroll::after {
+        opacity: 1;
+    }
+}
+
+@supports not (container-type: scroll-state) {
+    @supports (animation-timeline: scroll()) {
+        .tableScroll::before {
+            animation: catalogShadowTop linear both;
+            animation-timeline: scroll(block self);
+            animation-range: 0 3rem;
+        }
+
+        .tableScroll::after {
+            animation: catalogShadowBottom linear both;
+            animation-timeline: scroll(block self);
+            animation-range: calc(100% - 3rem) 100%;
+        }
+    }
+}
+
+@keyframes catalogShadowTop {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes catalogShadowBottom {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.table {
+    inline-size: 100%;
+    min-inline-size: 52rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--font-size-sm);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border-block-end: 1px solid var(--border-color);
+    padding: var(--grid-cell-padding);
+    white-space: nowrap;
+}
+
+.table thead th:has(> button) {
+    padding: 0;
+}
+
+.sortButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    padding: var(--grid-cell-padding);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sortButton:hover {
+    color: var(--text-main);
+}
+
+.sortButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+.sortNeutral {
+    color: var(--text-subtle);
+    flex-shrink: 0;
+}
+
+.sortActive {
+    display: none;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: rotate 0.15s ease;
+}
+
+.table thead th[aria-sort] .sortNeutral {
+    display: none;
+}
+
+.table thead th[aria-sort] .sortActive {
+    display: inline;
+}
+
+.table thead th[aria-sort='ascending'] .sortActive {
+    rotate: 180deg;
+}
+
+.table thead th[aria-sort] {
+    color: var(--color-accent);
+}
+
+.table tbody td,
+.table tbody th {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-align: start;
+    font-weight: var(--font-weight-regular);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+    border-block-end: none;
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+    background-color: var(--bg-surface-hover);
+}
+
+.numCol {
+    text-align: end !important;
+    white-space: nowrap;
+}
+
+.numCol .sortButton {
+    justify-content: flex-end;
+}
+
+.rowHead {
+    white-space: nowrap;
+}
+
+.skuButton {
+    display: block;
+    padding: 0;
+    font: inherit;
+    color: var(--color-accent);
+    cursor: pointer;
+    text-align: start;
+}
+
+.skuButton:hover {
+    text-decoration: underline;
+}
+
+.skuButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.manufacturer {
+    display: inline-block;
+    margin-block-start: var(--space-2xs);
+    padding: 0 var(--space-2xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-hover);
+    font-size: var(--font-size-xs);
+    font-family: var(--font-family-sans);
+    color: var(--text-muted);
+    max-inline-size: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.productCell {
+    min-inline-size: 14rem;
+}
+
+.nameButton {
+    display: block;
+    padding: 0;
+    max-inline-size: 20rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: start;
+}
+
+.nameButton:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.nameButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.packSpec {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.priceCell {
+    font-size: var(--font-size-sm);
+}
+
+.priceButton {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs);
+    margin: calc(-1 * var(--space-2xs));
+    font: inherit;
+    color: var(--text-main);
+    cursor: help;
+    border-radius: var(--radius-sm);
+}
+
+.priceButton:hover {
+    background-color: var(--bg-surface-active);
+}
+
+.priceButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.perUnit {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.tierTip {
+    padding: var(--space-xs) var(--space-sm);
+    line-height: var(--line-height-body);
+    min-inline-size: 12rem;
+}
+
+.tierTipTitle {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-inverse);
+    margin-block-end: var(--space-2xs);
+}
+
+.tierTipRow {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    font-size: var(--font-size-xs);
+    color: color-mix(in srgb, var(--text-inverse) 78%, transparent);
+}
+
+.tierTipPrice {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-inverse);
+}
+
+.addCell {
+    white-space: nowrap;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container catalog-table (width < 48rem) {
+    .table {
+        min-inline-size: 0;
+        --label-2: 'Product';
+        --label-3: 'Stock';
+        --label-4: 'Unit Price';
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table,
+    .table tbody,
+    .table tbody tr,
+    .table tbody td,
+    .table tbody th {
+        display: block;
+    }
+
+    .table tbody tr {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        margin: var(--space-xs);
+        overflow: clip;
+    }
+
+    .table tbody th.rowHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-xs);
+        background-color: var(--bg-surface-hover);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody tr td:last-child {
+        border-block-end: none;
+    }
+
+    .table tbody td:nth-child(2)::before {
+        content: var(--label-2) ': ';
+    }
+
+    .table tbody td:nth-child(3)::before {
+        content: var(--label-3) ': ';
+    }
+
+    .table tbody td:nth-child(4)::before {
+        content: var(--label-4) ': ';
+    }
+
+    .table tbody td::before {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    .table tbody td.productCell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2xs);
+    }
+
+    .nameButton {
+        max-inline-size: 100%;
+        white-space: normal;
+    }
+
+    .table tbody td.addCell {
+        justify-content: flex-start;
+    }
+
+    .table tbody td.addCell::before {
+        content: none;
+    }
+
+    .manufacturer {
+        margin-block-start: 0;
+        max-inline-size: 60%;
+    }
+}

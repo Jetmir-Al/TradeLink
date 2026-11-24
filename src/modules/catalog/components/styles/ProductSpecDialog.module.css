@@ -1,0 +1,118 @@
+.sheet.sheet {
+    max-width: min(38rem, calc(100vw - var(--space-xl)));
+}
+
+.statusRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+    margin-block-end: var(--space-md);
+}
+
+.supplier {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.sectionTitle {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-block: var(--space-md) var(--space-xs);
+}
+
+.specGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-xs);
+}
+
+.specItem {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-app);
+    min-inline-size: 0;
+}
+
+.specItem dt {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+    margin-block-end: var(--space-2xs);
+}
+
+.specItem dd {
+    font-size: var(--font-size-sm);
+    color: var(--text-main);
+    overflow-wrap: break-word;
+}
+
+.tierTable {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.tierTable th {
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface-hover);
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+}
+
+.tierTable td {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.tierTable tbody tr:last-child td {
+    border-block-end: none;
+    background-color: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+.num {
+    text-align: end !important;
+    white-space: nowrap;
+}
+
+.savings {
+    color: var(--status-success-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+.footer {
+    margin-block-start: var(--space-md);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.footerNote {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

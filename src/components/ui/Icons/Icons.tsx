@@ -166,3 +166,37 @@ export const IconTruck = ({ size = 18, className }: IconProps) => (
         <circle cx="17" cy="18" r="1.6" />
     </svg>
 );
+
+export const IconMinus = ({ size = 18, className }: IconProps) => (
+    <svg {...svgProps(size)} className={className}>
+        <path d="M5 12h14" />
+    </svg>
+);
+
+export const IconGrid = ({ size = 18, className }: IconProps) => (
+    <svg {...svgProps(size)} className={className}>
+        <rect x="4" y="4" width="7" height="7" rx="1" />
+        <rect x="13" y="4" width="7" height="7" rx="1" />
+        <rect x="4" y="13" width="7" height="7" rx="1" />
+        <rect x="13" y="13" width="7" height="7" rx="1" />
+    </svg>
+);
+
+export const IconRows = ({ size = 18, className }: IconProps) => (
+    <svg {...svgProps(size)} className={className}>
+        <path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" />
+    </svg>
+);
+
+export const IconFilter = ({ size = 18, className }: IconProps) => (
+    <svg {...svgProps(size)} className={className}>
+        <path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z" />
+    </svg>
+);
+
+export const IconPrinter = ({ size = 18, className }: IconProps) => (
+    <svg {...svgProps(size)} className={className}>
+        <path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3" />
+        <path d="M7 14h10v7H7Z" />
+    </svg>
+);
