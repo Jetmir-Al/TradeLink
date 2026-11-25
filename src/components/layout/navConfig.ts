@@ -44,11 +44,17 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 export const UTILITY_NAV: NavItem[] = [
-    { id: 'organization-settings', label: 'Organization Settings', hint: 'Entities, seats and approval flows', icon: IconSettings },
+    {
+        id: 'organization-settings',
+        label: 'Organization Settings',
+        hint: 'Entities, seats and approval flows',
+        icon: IconSettings,
+        path: '/settings'
+    },
     { id: 'help', label: 'Help & Support', hint: 'Guides and network support', icon: IconHelp }
 ];
 
 export const getPageMeta = (pathname: string): NavItem => {
-    const match = PRIMARY_NAV.find((item) => item.path === pathname);
+    const match = [...PRIMARY_NAV, ...UTILITY_NAV].find((item) => item.path === pathname);
     return match ?? PRIMARY_NAV[0];
 };

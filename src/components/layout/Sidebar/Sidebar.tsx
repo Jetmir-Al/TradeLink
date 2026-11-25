@@ -136,9 +136,10 @@ const Sidebar = ({ variant = 'desktop', collapsed = false, onToggleCollapse, onN
                         <SidebarRow
                             key={item.id}
                             item={item}
-                            active={false}
+                            active={item.path === pathname}
                             compact={compact}
                             tipEnabled={tipEnabled}
+                            onSelect={onNavigate}
                         />
                     ))}
                 </ul>

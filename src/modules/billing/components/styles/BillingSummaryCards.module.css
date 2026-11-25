@@ -1,0 +1,151 @@
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: var(--space-md);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.card[data-overdue] {
+    border-color: var(--status-danger-border);
+    background-color: color-mix(in srgb, var(--status-danger-bg) 45%, var(--bg-surface));
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-2xs);
+}
+
+.cardIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--color-accent) 12%, var(--bg-surface));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-accent);
+}
+
+.dangerIcon {
+    background-color: var(--status-danger-bg);
+    border-color: var(--status-danger-border);
+    color: var(--status-danger-text);
+}
+
+.cardTitle {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.bigValue {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-main);
+    line-height: var(--line-height-tight);
+}
+
+.overdueValue {
+    color: var(--status-danger-text);
+}
+
+.card:not([data-overdue]) .overdueValue {
+    color: var(--status-success-text);
+}
+
+.caption {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.footNote {
+    margin-block-start: auto;
+    padding-block-start: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.segmentBar {
+    display: flex;
+    block-size: 0.625rem;
+    margin-block: var(--space-xs) var(--space-2xs);
+    border-radius: var(--radius-full);
+    background-color: var(--bg-surface-active);
+    overflow: hidden;
+}
+
+.segmentBar > span {
+    display: block;
+    block-size: 100%;
+    transition: inline-size 0.3s ease;
+}
+
+.segOpen {
+    inline-size: var(--seg-open);
+    background-color: var(--color-accent);
+}
+
+.segOverdue {
+    inline-size: var(--seg-overdue);
+    background-color: var(--status-danger-text);
+}
+
+.segCommitments {
+    inline-size: var(--seg-commitments);
+    background-color: var(--status-warning-text);
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    list-style: none;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.dotOpen {
+    background-color: var(--color-accent);
+}
+
+.dotOverdue {
+    background-color: var(--status-danger-text);
+}
+
+.dotCommitments {
+    background-color: var(--status-warning-text);
+}
+
+.legendValue {
+    margin-inline-start: auto;
+    color: var(--text-main);
+}

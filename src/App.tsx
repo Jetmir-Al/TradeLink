@@ -1,11 +1,15 @@
 import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router"
 import AppLayout from "./components/layout/AppLayout/AppLayout"
-import WorkspaceSection from "./components/layout/WorkspaceSection/WorkspaceSection"
 import LoginPage from "./modules/auth/pages/LoginPage"
 import NotFoundPage from "./modules/auth/pages/NotFoundPage"
 import SignupPage from "./modules/auth/pages/SignupPage"
 import DashboardPage from "./modules/dashboard/pages/DashboardPage"
+import CatalogPage from "./modules/catalog/pages/CatalogPage"
+import OrdersPage from "./modules/orders/pages/OrdersPage"
 import QuickOrderPage from "./modules/quick-order/pages/QuickOrderPage"
+import PartnersPage from "./modules/partners/pages/PartnersPage"
+import BillingPage from "./modules/billing/pages/BillingPage"
+import SettingsPage from "./modules/settings/pages/SettingsPage"
 
 function App() {
 
@@ -18,11 +22,15 @@ function App() {
 
         <Route element={<AppLayout />}>
           <Route path="dashboard" element={<DashboardPage />} />
-          <Route path="catalog" element={<WorkspaceSection />} />
+          <Route path="catalog" element={<CatalogPage />} />
           <Route path="quick-order" element={<QuickOrderPage />} />
-          <Route path="purchase-orders" element={<WorkspaceSection />} />
-          <Route path="suppliers" element={<WorkspaceSection />} />
-          <Route path="invoices" element={<WorkspaceSection />} />
+          <Route path="purchase-orders" element={<OrdersPage />} />
+          <Route path="orders" element={<Navigate to="/purchase-orders" replace />} />
+          <Route path="suppliers" element={<PartnersPage />} />
+          <Route path="partners" element={<Navigate to="/suppliers" replace />} />
+          <Route path="invoices" element={<BillingPage />} />
+          <Route path="billing" element={<Navigate to="/invoices" replace />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
