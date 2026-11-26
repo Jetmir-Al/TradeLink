@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import {
+    IconBell,
     IconCatalog,
     IconDashboard,
     IconHelp,
@@ -54,7 +55,11 @@ export const UTILITY_NAV: NavItem[] = [
     { id: 'help', label: 'Help & Support', hint: 'Guides and network support', icon: IconHelp }
 ];
 
+const EXTRA_PAGES: NavItem[] = [
+    { id: 'notifications', label: 'Notifications', hint: 'Alerts & activity feed', icon: IconBell, path: '/notifications' }
+];
+
 export const getPageMeta = (pathname: string): NavItem => {
-    const match = [...PRIMARY_NAV, ...UTILITY_NAV].find((item) => item.path === pathname);
+    const match = [...PRIMARY_NAV, ...UTILITY_NAV, ...EXTRA_PAGES].find((item) => item.path === pathname);
     return match ?? PRIMARY_NAV[0];
 };

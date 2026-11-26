@@ -1,76 +1,93 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { IconBell } from '../NavIcons';
 import { Popover, PopoverContent, PopoverTrigger } from '../../ui/Popover/Popover';
+import { useNotifications } from '../../../modules/notifications/notificationContext';
+import { CATEGORY_ICONS } from '../../../modules/notifications/categoryIcons';
+import { notificationRelativeTime } from '../../../data/notifications';
 import styles from '../styles/Notifications.module.css';
 
-export type NotificationTone = 'success' | 'warning' | 'info';
+const NotificationsPopover = () => {
+    const [open, setOpen] = useState(false);
+    const navigate = useNavigate();
+    const { notifications, unreadCount, markRead, markAllRead } = useNotifications();
+    const latest = notifications.slice(0, 5);
 
-export type WorkspaceNotification = {
-    id: string;
-    title: string;
-    body: string;
-    meta: string;
-    tone: NotificationTone;
-};
-
-const NOTIFICATIONS: WorkspaceNotification[] = [
-    {
-        id: 'po-8941',
-        title: 'PO-8941 shipped',
-        body: '240 pcs · M8 hex bolts dispatched with DHL Freight, ETA 2 days.',
-        meta: '12 min ago',
-        tone: 'success',
-    },
-    {
-        id: 'invoice-2207',
-        title: 'Invoice INV-2207 overdue',
-        body: 'Credit terms expired 6 days ago on the Nordwerk Components order.',
-        meta: '1 h ago',
-        tone: 'warning',
-    },
-    {
-        id: 'sku-approval',
-        title: '3 SKUs pending approval',
-        body: 'New bulk pricing from Meridian Steel is waiting on your sign-off.',
-        meta: 'Yesterday',
-        tone: 'info',
-    },
-];
-
-const NotificationsPopover = () => (
-    <Popover>
-        <PopoverTrigger asChild>
-            <button type="button" className={styles.trigger} aria-label={`Notifications, ${NOTIFICATIONS.length} unread`}>
-                <IconBell size={19} />
-                <span className={styles.dot} aria-hidden="true" />
-            </button>
-        </PopoverTrigger>
-        <PopoverContent align="end" sideOffset={8} className={styles.content}>
-            <header className={styles.header}>
-                <p className={styles.title}>Notifications</p>
-                <span className={styles.count}>{NOTIFICATIONS.length} unread</span>
-            </header>
-            <ul className={styles.list}>
-                {NOTIFICATIONS.map((item) => (
-                    <li key={item.id}>
-                        <button type="button" className={styles.item} data-tone={item.tone} data-placeholder="true">
-                            <span className={styles.marker} aria-hidden="true" />
-                            <span className={styles.itemBody}>
-                                <span className={styles.itemTitle}>{item.title}</span>
-                                <span className={styles.itemText}>{item.body}</span>
-                                <span className={styles.itemMeta}>{item.meta}</span>
-                            </span>
-                        </button>
-                    </li>
-                ))}
-            </ul>
-            <footer className={styles.footer}>
-                <span className={styles.note}>UI-only preview</span>
-                <button type="button" className={styles.viewAll} data-placeholder="true">
-                    View all activity
+    return (
+        <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+                <button
+                    type="button"
+                    className={styles.trigger}
+                    aria-label={
+                        unreadCount > 0
+                            ? `Notifications, ${unreadCount} unread`
+                            : 'Notifications, none unread'
+                    }
+                >
+                    <IconBell size={19} />
+                    {unreadCount > 0 ? (
+                        <span className={styles.badge} aria-hidden="true">
+                            {unreadCount}
+                        </span>
+                    ) : null}
                 </button>
-            </footer>
-        </PopoverContent>
-    </Popover>
-);
+            </PopoverTrigger>
+            <PopoverContent align="end" sideOffset={8} className={styles.content}>
+                <header className={styles.header}>
+                    <p className={styles.title}>Notifications</p>
+                    <span className={styles.count}>{unreadCount} unread</span>
+                    <button
+                        type="button"
+                        className={styles.markAll}
+                        onClick={markAllRead}
+                        disabled={unreadCount === 0}
+                    >
+                        Mark all as read
+                    </button>
+                </header>
+                <ul className={styles.list}>
+                    {latest.map((item) => {
+                        const CategoryIcon = CATEGORY_ICONS[item.category];
+                        return (
+                            <li key={item.id}>
+                                <button
+                                    type="button"
+                                    className={styles.item}
+                                    data-tone={item.tone}
+                                    data-unread={item.read ? undefined : true}
+                                    onClick={() => {
+                                        markRead(item.id);
+                                        if (item.action) {
+                                            setOpen(false);
+                                            navigate(item.action.to);
+                                        }
+                                    }}
+                                >
+                                    <span className={styles.itemIcon} aria-hidden="true">
+                                        <CategoryIcon size={16} />
+                                    </span>
+                                    <span className={styles.itemBody}>
+                                        <span className={styles.itemTitle}>
+                                            {item.title}
+                                            {!item.read ? <span className={styles.unreadDot} aria-label="Unread" /> : null}
+                                        </span>
+                                        <span className={styles.itemText}>{item.body}</span>
+                                        <span className={styles.itemMeta}>{notificationRelativeTime(item.timestamp)}</span>
+                                    </span>
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <footer className={styles.footer}>
+                    <Link to="/notifications" className={styles.viewAll} onClick={() => setOpen(false)}>
+                        View All Notifications
+                    </Link>
+                </footer>
+            </PopoverContent>
+        </Popover>
+    );
+};
 
 export default NotificationsPopover;

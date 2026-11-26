@@ -10,6 +10,7 @@ import QuickOrderPage from "./modules/quick-order/pages/QuickOrderPage"
 import PartnersPage from "./modules/partners/pages/PartnersPage"
 import BillingPage from "./modules/billing/pages/BillingPage"
 import SettingsPage from "./modules/settings/pages/SettingsPage"
+import NotificationsPage from "./modules/notifications/pages/NotificationsPage"
 
 function App() {
 
@@ -31,6 +32,7 @@ function App() {
           <Route path="invoices" element={<BillingPage />} />
           <Route path="billing" element={<Navigate to="/invoices" replace />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
