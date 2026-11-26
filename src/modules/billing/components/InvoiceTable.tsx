@@ -5,14 +5,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger
 } from '../../../components/ui/Dropdown/Dropdown';
-import {
-    IconChevronDown,
-    IconCreditCard,
-    IconDots,
-    IconDownload,
-    IconEye,
-    IconSort
-} from '../../../components/ui/Icons/Icons';
+import { ChevronDown as IconChevronDown, ChevronsUpDown as IconSort, CreditCard as IconCreditCard, Download as IconDownload, Eye as IconEye, MoreHorizontal as IconDots } from 'lucide-react';
 import {
     INVOICE_STATUS_LABELS,
     INVOICE_STATUS_TONES,

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { IconAlert, IconCreditCard, IconFile } from '../../../components/ui/Icons/Icons';
+import { AlertTriangle as IconAlert, CreditCard as IconCreditCard, FileText as IconFile } from 'lucide-react';
 import { PENDING_PO_COMMITMENTS } from '../../../data/invoices';
 import type { BillingSummary } from '../../../data/invoices';
 import { formatCurrency } from '../../../utils/format';

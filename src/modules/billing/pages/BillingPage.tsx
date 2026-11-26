@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Button from '../../../components/ui/Button/Button';
 import { useToast } from '../../../components/ui/Toast/toastContext';
-import { IconDownload, IconSearch } from '../../../components/ui/Icons/Icons';
+import { Download as IconDownload, Search as IconSearch } from 'lucide-react';
 import { COMPANY } from '../../../data/analytics';
 import { INVOICES, billingSummary } from '../../../data/invoices';
 import type { Invoice } from '../../../data/invoices';

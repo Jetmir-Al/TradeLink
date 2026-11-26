@@ -10,7 +10,7 @@ import {
 import SelectField from '../../../components/ui/SelectField/SelectField';
 import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge';
 import TextField from '../../../components/ui/TextField/TextField';
-import { IconCheck, IconDownload } from '../../../components/ui/Icons/Icons';
+import { Check as IconCheck, Download as IconDownload } from 'lucide-react';
 import { findSku } from '../../../data/catalog';
 import {
     INVOICE_STATUS_LABELS,
