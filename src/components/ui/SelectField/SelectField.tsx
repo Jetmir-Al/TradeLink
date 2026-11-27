@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { ReactNode, SelectHTMLAttributes } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip';
 import styles from '../styles/SelectField.module.css';
 
@@ -85,9 +86,7 @@ const SelectField = ({
                         </option>
                     ))}
                 </select>
-                <svg className={styles.chevron} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <ChevronDown className={styles.chevron} size={16} aria-hidden="true" focusable="false" />
             </div>
 
             {error ? (

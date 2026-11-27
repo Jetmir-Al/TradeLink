@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { getPageMeta } from '../navConfig';
-import { IconMenu, IconPlus } from '../NavIcons';
+import { Menu as IconMenu, Plus as IconPlus } from 'lucide-react';
 import Button from '../../ui/Button/Button';
 import GlobalSearch from './GlobalSearch';
 import NotificationsPopover from './NotificationsPopover';

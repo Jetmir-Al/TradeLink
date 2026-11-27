@@ -1,4 +1,4 @@
-import { IconBuilding, IconChevronDown, IconSignOut, IconUser } from '../NavIcons';
+import { Building2 as IconBuilding, ChevronDown as IconChevronDown, LogOut as IconSignOut, User as IconUser } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,

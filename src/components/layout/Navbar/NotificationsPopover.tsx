@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { IconBell } from '../NavIcons';
+import { Bell as IconBell } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '../../ui/Popover/Popover';
 import { useNotifications } from '../../../modules/notifications/notificationContext';
 import { CATEGORY_ICONS } from '../../../modules/notifications/categoryIcons';

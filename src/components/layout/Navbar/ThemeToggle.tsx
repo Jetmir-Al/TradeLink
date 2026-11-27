@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IconMoon, IconSun } from '../NavIcons';
+import { Moon as IconMoon, Sun as IconSun } from 'lucide-react';
 import styles from '../styles/ThemeToggle.module.css';
 
 export type ThemeName = 'dark' | 'light';

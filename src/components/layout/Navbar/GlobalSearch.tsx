@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IconSearch } from '../NavIcons';
+import { Search as IconSearch } from 'lucide-react';
 import styles from '../styles/GlobalSearch.module.css';
 
 const GlobalSearch = () => {

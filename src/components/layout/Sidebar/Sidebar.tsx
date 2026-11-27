@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router';
 import type { ReactElement } from 'react';
 import type { NavItem } from '../navConfig';
 import { PRIMARY_NAV, UTILITY_NAV } from '../navConfig';
-import { IconChevronDown, IconRailToggle } from '../NavIcons';
+import { ChevronDown as IconChevronDown, PanelLeftClose as IconRailToggle } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/Tooltip/Tooltip';
 import styles from '../styles/Sidebar.module.css';
 

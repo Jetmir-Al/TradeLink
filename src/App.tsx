@@ -11,6 +11,8 @@ import PartnersPage from "./modules/partners/pages/PartnersPage"
 import BillingPage from "./modules/billing/pages/BillingPage"
 import SettingsPage from "./modules/settings/pages/SettingsPage"
 import NotificationsPage from "./modules/notifications/pages/NotificationsPage"
+import ShipmentsPage from "./modules/shipments/pages/ShipmentsPage"
+import RfqPage from "./modules/rfq/pages/RfqPage"
 
 function App() {
 
@@ -27,6 +29,8 @@ function App() {
           <Route path="quick-order" element={<QuickOrderPage />} />
           <Route path="purchase-orders" element={<OrdersPage />} />
           <Route path="orders" element={<Navigate to="/purchase-orders" replace />} />
+          <Route path="shipments" element={<ShipmentsPage />} />
+          <Route path="rfq" element={<RfqPage />} />
           <Route path="suppliers" element={<PartnersPage />} />
           <Route path="partners" element={<Navigate to="/suppliers" replace />} />
           <Route path="invoices" element={<BillingPage />} />

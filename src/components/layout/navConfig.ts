@@ -1,15 +1,5 @@
 import type { ComponentType } from 'react';
-import {
-    IconBell,
-    IconCatalog,
-    IconDashboard,
-    IconHelp,
-    IconInvoices,
-    IconPartners,
-    IconPurchaseOrders,
-    IconQuickOrder,
-    IconSettings
-} from './NavIcons';
+import { Bell as IconBell, Boxes as IconCatalog, ClipboardList as IconPurchaseOrders, FileText as IconInvoices, Handshake as IconRfq, LayoutDashboard as IconDashboard, LifeBuoy as IconHelp, Settings as IconSettings, Truck as IconShipments, Users as IconPartners, Zap as IconQuickOrder } from 'lucide-react';
 
 export type NavIconComponent = ComponentType<{ size?: number; className?: string }>;
 
@@ -39,6 +29,20 @@ export const PRIMARY_NAV: NavItem[] = [
         icon: IconPurchaseOrders,
         path: '/purchase-orders',
         badge: '12'
+    },
+    {
+        id: 'shipments',
+        label: 'Shipments',
+        hint: 'Inbound freight & receiving',
+        icon: IconShipments,
+        path: '/shipments'
+    },
+    {
+        id: 'rfq',
+        label: 'RFQs',
+        hint: 'Bulk pricing negotiation',
+        icon: IconRfq,
+        path: '/rfq'
     },
     { id: 'partners', label: 'Suppliers / Buyers', hint: 'Trading partner directory', icon: IconPartners, path: '/suppliers' },
     { id: 'invoices', label: 'Invoices & Billing', hint: 'Statements & credit terms', icon: IconInvoices, path: '/invoices' }
