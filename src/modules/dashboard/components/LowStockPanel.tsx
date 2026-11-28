@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import Button from '../../../components/ui/Button/Button';
 import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge';
 import { useToast } from '../../../components/ui/Toast/toastContext';
-import { IconArrowRight, IconCheck, IconPlus } from '../../../components/ui/Icons/Icons';
+import { ArrowRight as IconArrowRight, Check as IconCheck, Plus as IconPlus } from 'lucide-react';
 import { findSku, pluralUnit } from '../../../data/catalog';
 import { LOW_STOCK_SKUS } from '../../../data/analytics';
 import { appendToDraft } from '../../quick-order/utils/orderDraft';

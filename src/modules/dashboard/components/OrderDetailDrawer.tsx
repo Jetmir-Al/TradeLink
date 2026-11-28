@@ -1,25 +1,29 @@
 import { Drawer, DrawerContent, DrawerTitle } from '../../../components/ui/Drawer/Drawer';
 import Button from '../../../components/ui/Button/Button';
 import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge';
-import { IconDownload, IconReorder } from '../../../components/ui/Icons/Icons';
+import { Copy as IconReorder, Download as IconDownload } from 'lucide-react';
 import { findSku, tierPriceFor } from '../../../data/catalog';
 import { PO_STATUS_LABELS, poLineTotal, poTotal } from '../../../data/orders';
 import type { PoStatus, PurchaseOrder } from '../../../data/orders';
 import { formatCurrency, formatDate } from '../../../utils/format';
 import styles from './styles/OrderDetailDrawer.module.css';
 
-const STATUS_TONES: Record<PoStatus, 'success' | 'info' | 'warning'> = {
+const STATUS_TONES: Record<PoStatus, 'success' | 'info' | 'warning' | 'danger'> = {
     delivered: 'success',
     'in-transit': 'info',
-    'pending-approval': 'warning'
+    processing: 'info',
+    'pending-approval': 'warning',
+    cancelled: 'danger'
 };
 
 const STEPS = ['Submitted', 'Approved', 'Dispatched', 'Delivered'] as const;
 
 const REACHED_STEP: Record<PoStatus, number> = {
     'pending-approval': 0,
+    processing: 1,
     'in-transit': 2,
-    delivered: 3
+    delivered: 3,
+    cancelled: 0
 };
 
 export type OrderDetailDrawerProps = {

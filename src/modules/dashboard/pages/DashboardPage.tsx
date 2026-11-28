@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import Button from '../../../components/ui/Button/Button';
-import { IconPlus } from '../../../components/ui/Icons/Icons';
+import { Plus as IconPlus } from 'lucide-react';
 import { COMPANY, DATE_RANGES, RANGE_KPIS } from '../../../data/analytics';
 import type { DateRangeId } from '../../../data/analytics';
 import CategorySpend from '../components/CategorySpend';

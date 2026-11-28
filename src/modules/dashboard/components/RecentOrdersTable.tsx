@@ -9,30 +9,23 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger
 } from '../../../components/ui/Dropdown/Dropdown';
-import {
-    IconArrowRight,
-    IconChevronDown,
-    IconDots,
-    IconDownload,
-    IconEye,
-    IconReorder,
-    IconSearch,
-    IconSort
-} from '../../../components/ui/Icons/Icons';
+import { ArrowRight as IconArrowRight, ChevronDown as IconChevronDown, ChevronsUpDown as IconSort, Copy as IconReorder, Download as IconDownload, Eye as IconEye, MoreHorizontal as IconDots, Search as IconSearch } from 'lucide-react';
 import { PO_STATUS_LABELS, PURCHASE_ORDERS, poTotal } from '../../../data/orders';
 import type { PoStatus, PurchaseOrder } from '../../../data/orders';
 import { formatCurrency, formatDate } from '../../../utils/format';
 import { writeDraft } from '../../quick-order/utils/orderDraft';
-import { downloadInvoice } from '../utils/invoice';
+import { downloadInvoice } from '../../../utils/orderDocuments';
 import OrderDetailDrawer from './OrderDetailDrawer';
 import styles from './styles/RecentOrdersTable.module.css';
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
-const STATUS_TONES: Record<PoStatus, 'success' | 'info' | 'warning'> = {
+const STATUS_TONES: Record<PoStatus, 'success' | 'info' | 'warning' | 'danger'> = {
     delivered: 'success',
     'in-transit': 'info',
-    'pending-approval': 'warning'
+    processing: 'info',
+    'pending-approval': 'warning',
+    cancelled: 'danger'
 };
 
 type SortKey = 'id' | 'supplier' | 'items' | 'total';
