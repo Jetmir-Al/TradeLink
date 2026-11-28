@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { IconCheck, IconMinus, IconPlus } from '../../../components/ui/Icons/Icons';
+import { Check as IconCheck, Minus as IconMinus, Plus as IconPlus } from 'lucide-react';
 import { useToast } from '../../../components/ui/Toast/toastContext';
 import { pluralUnit } from '../../../data/catalog';
 import type { CatalogSku } from '../../../data/catalog';

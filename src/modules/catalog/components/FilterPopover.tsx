@@ -4,7 +4,7 @@ import {
     PopoverContent,
     PopoverTrigger
 } from '../../../components/ui/Popover/Popover';
-import { IconCheck, IconChevronDown } from '../../../components/ui/Icons/Icons';
+import { Check as IconCheck, ChevronDown as IconChevronDown } from 'lucide-react';
 import styles from './styles/FilterPopover.module.css';
 
 export type FilterOption = {

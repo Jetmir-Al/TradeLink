@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Button from '../../../components/ui/Button/Button';
-import { IconGrid, IconRows, IconSearch } from '../../../components/ui/Icons/Icons';
+import { LayoutGrid as IconGrid, Rows3 as IconRows, Search as IconSearch } from 'lucide-react';
 import { CATALOG, CATEGORY_LABELS } from '../../../data/catalog';
 import type { CatalogSku, CategoryId } from '../../../data/catalog';
 import FilterPopover from '../components/FilterPopover';

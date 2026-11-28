@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { IconAlert, IconCheck, IconInfo, IconX } from '../Icons/Icons';
+import { AlertTriangle as IconAlert, Check as IconCheck, Info as IconInfo, X as IconX } from 'lucide-react';
 import { ToastContext } from './toastContext';
 import type { ToastOptions } from './toastContext';
 import styles from '../styles/Toast.module.css';

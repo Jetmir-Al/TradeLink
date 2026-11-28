@@ -1,5 +1,5 @@
 import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge';
-import { IconClock } from '../../../components/ui/Icons/Icons';
+import { Clock as IconClock } from 'lucide-react';
 import { CATEGORY_LABELS, pluralUnit } from '../../../data/catalog';
 import type { CatalogSku } from '../../../data/catalog';
 import { formatCurrency } from '../../../utils/format';

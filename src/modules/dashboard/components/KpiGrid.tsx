@@ -1,4 +1,4 @@
-import { IconBox, IconClock, IconCreditCard, IconTrendUp } from '../../../components/ui/Icons/Icons';
+import { Clock as IconClock, CreditCard as IconCreditCard, Package as IconBox, TrendingUp as IconTrendUp } from 'lucide-react';
 import { COMPANY } from '../../../data/analytics';
 import type { RangeKpis } from '../../../data/analytics';
 import { formatCurrency, formatInteger } from '../../../utils/format';
