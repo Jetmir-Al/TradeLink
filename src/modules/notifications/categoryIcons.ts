@@ -1,4 +1,4 @@
-import { IconBox, IconClipboard, IconCreditCard } from '../../components/ui/Icons/Icons';
+import { ClipboardList as IconClipboard, CreditCard as IconCreditCard, Package as IconBox } from 'lucide-react';
 import type { NotificationCategory } from '../../data/notifications';
 import type { ComponentType } from 'react';
 

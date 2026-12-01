@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import Button from '../../../components/ui/Button/Button';
-import { IconArrowRight, IconCheck, IconTrash } from '../../../components/ui/Icons/Icons';
+import { ArrowRight as IconArrowRight, Check as IconCheck, Trash2 as IconTrash } from 'lucide-react';
 import { useToast } from '../../../components/ui/Toast/toastContext';
 import { NOTIFICATION_CATEGORY_LABELS, notificationRelativeTime } from '../../../data/notifications';
 import type { NotificationCategory } from '../../../data/notifications';
