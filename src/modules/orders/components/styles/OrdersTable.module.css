@@ -1,0 +1,416 @@
+.tableScroll {
+    container-type: inline-size scroll-state;
+    container-name: orders-table;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+}
+
+.tableScroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.tableScroll::before,
+.tableScroll::after {
+    content: '';
+    display: block;
+    position: sticky;
+    inset-inline: 0;
+    height: var(--space-md);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tableScroll::before {
+    top: 0;
+    margin-block-end: calc(-1 * var(--space-md));
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+.tableScroll::after {
+    bottom: 0;
+    margin-block-start: calc(-1 * var(--space-md));
+    background: linear-gradient(to top, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+@container orders-table scroll-state(scrollable: block-start) {
+    .tableScroll::before {
+        opacity: 1;
+    }
+}
+
+@container orders-table scroll-state(scrollable: block-end) {
+    .tableScroll::after {
+        opacity: 1;
+    }
+}
+
+@supports not (container-type: scroll-state) {
+    @supports (animation-timeline: scroll()) {
+        .tableScroll::before {
+            animation: ordersShadowTop linear both;
+            animation-timeline: scroll(block self);
+            animation-range: 0 3rem;
+        }
+
+        .tableScroll::after {
+            animation: ordersShadowBottom linear both;
+            animation-timeline: scroll(block self);
+            animation-range: calc(100% - 3rem) 100%;
+        }
+    }
+}
+
+@keyframes ordersShadowTop {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ordersShadowBottom {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.table {
+    inline-size: 100%;
+    min-inline-size: 56rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--font-size-sm);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border-block-end: 1px solid var(--border-color);
+    padding: var(--grid-cell-padding);
+    white-space: nowrap;
+}
+
+.table thead th:has(> button) {
+    padding: 0;
+}
+
+.sortButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    padding: var(--grid-cell-padding);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sortButton:hover {
+    color: var(--text-main);
+}
+
+.sortButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+.sortNeutral {
+    color: var(--text-subtle);
+    flex-shrink: 0;
+}
+
+.sortActive {
+    display: none;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: rotate 0.15s ease;
+}
+
+.table thead th[aria-sort] .sortNeutral {
+    display: none;
+}
+
+.table thead th[aria-sort] .sortActive {
+    display: inline;
+}
+
+.table thead th[aria-sort='ascending'] .sortActive {
+    rotate: 180deg;
+}
+
+.table thead th[aria-sort] {
+    color: var(--color-accent);
+}
+
+.table tbody td,
+.table tbody th {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-align: start;
+    font-weight: var(--font-weight-regular);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+    border-block-end: none;
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+    background-color: var(--bg-surface-hover);
+}
+
+.table tbody tr[data-selected] td,
+.table tbody tr[data-selected] th {
+    background-color: color-mix(in srgb, var(--color-accent) 7%, var(--bg-surface));
+}
+
+.numCol {
+    text-align: end !important;
+    white-space: nowrap;
+}
+
+.numCol .sortButton {
+    justify-content: flex-end;
+}
+
+.checkCol {
+    inline-size: 2.5rem;
+    text-align: center !important;
+}
+
+.checkbox {
+    inline-size: 1rem;
+    block-size: 1rem;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.checkbox:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.rowHead {
+    white-space: nowrap;
+}
+
+.poButton {
+    display: block;
+    padding: 0;
+    font: inherit;
+    color: var(--color-accent);
+    cursor: pointer;
+    text-align: start;
+}
+
+.poButton:hover {
+    text-decoration: underline;
+}
+
+.poButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.reference {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-regular);
+}
+
+.dateCell {
+    white-space: nowrap;
+}
+
+.supplier {
+    display: inline-block;
+    max-inline-size: 13rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.termsCell {
+    white-space: nowrap;
+    color: var(--text-muted) !important;
+}
+
+.actionsCell {
+    inline-size: 3rem;
+}
+
+.menuTrigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.menuTrigger:hover,
+.menuTrigger[data-state='open'] {
+    background-color: var(--bg-surface-active);
+    color: var(--text-main);
+}
+
+.menuTrigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.menuItem {
+    gap: var(--space-xs);
+}
+
+.menuDanger {
+    color: var(--status-danger-text);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container orders-table (width < 52rem) {
+    .table {
+        min-inline-size: 0;
+        --label-3: 'Order Date';
+        --label-4: 'Supplier';
+        --label-5: 'Terms';
+        --label-6: 'Line Items';
+        --label-7: 'Total Value';
+        --label-8: 'Status';
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table,
+    .table tbody,
+    .table tbody tr,
+    .table tbody td,
+    .table tbody th {
+        display: block;
+    }
+
+    .table tbody tr {
+        position: relative;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        margin: var(--space-xs);
+        overflow: clip;
+    }
+
+    .table tbody th.rowHead {
+        background-color: var(--bg-surface-hover);
+        border-block-end: 1px solid var(--border-color);
+        padding-inline-start: calc(var(--space-xl) + var(--space-xs));
+    }
+
+    .table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody tr td:last-child {
+        border-block-end: none;
+    }
+
+    .table tbody td.checkCol {
+        position: absolute;
+        top: var(--space-xs);
+        inset-inline-start: var(--space-xs);
+        inline-size: auto;
+        padding: var(--space-2xs);
+        border-block-end: none;
+        background: transparent !important;
+    }
+
+    .table tbody td:nth-child(3)::before {
+        content: var(--label-3) ': ';
+    }
+
+    .table tbody td:nth-child(4)::before {
+        content: var(--label-4) ': ';
+    }
+
+    .table tbody td:nth-child(5)::before {
+        content: var(--label-5) ': ';
+    }
+
+    .table tbody td:nth-child(6)::before {
+        content: var(--label-6) ': ';
+    }
+
+    .table tbody td:nth-child(7)::before {
+        content: var(--label-7) ': ';
+    }
+
+    .table tbody td:nth-child(8)::before {
+        content: var(--label-8) ': ';
+    }
+
+    .table tbody td::before {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    .table tbody td.actionsCell {
+        inline-size: auto;
+        justify-content: flex-end;
+    }
+
+    .table tbody td.actionsCell::before {
+        content: none;
+    }
+
+    .supplier {
+        max-inline-size: 60%;
+    }
+}

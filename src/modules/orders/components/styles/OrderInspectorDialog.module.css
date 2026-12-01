@@ -1,0 +1,207 @@
+.sheet.sheet {
+    max-width: min(46rem, calc(100vw - var(--space-xl)));
+}
+
+.statusRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+    margin-block-end: var(--space-md);
+}
+
+.termsTag {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0 var(--space-2xs);
+    background-color: var(--bg-surface-hover);
+}
+
+.metaGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: var(--space-xs);
+}
+
+.metaItem {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-app);
+    min-inline-size: 0;
+}
+
+.metaItem dt {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+    margin-block-end: var(--space-2xs);
+}
+
+.metaItem dd {
+    font-size: var(--font-size-sm);
+    color: var(--text-main);
+    overflow-wrap: break-word;
+}
+
+.sectionTitle {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-block: var(--space-md) var(--space-xs);
+}
+
+.lineScroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.lineTable {
+    inline-size: 100%;
+    min-inline-size: 34rem;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.lineTable th {
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface-hover);
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.lineTable td {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: top;
+}
+
+.lineTable tbody tr:last-child td {
+    border-block-end: none;
+}
+
+.descCell {
+    min-inline-size: 12rem;
+}
+
+.num {
+    text-align: end !important;
+    white-space: nowrap;
+}
+
+.totals {
+    margin-block-start: var(--space-md);
+    margin-inline-start: auto;
+    inline-size: min(20rem, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.totalRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    font-size: var(--font-size-sm);
+}
+
+.totalRow dt {
+    color: var(--text-muted);
+}
+
+.totalRow dd {
+    color: var(--text-main);
+}
+
+.discountRow dd {
+    color: var(--status-success-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+.grandRow {
+    margin-block-start: var(--space-2xs);
+    padding-block-start: var(--space-xs);
+    border-block-start: 1px solid var(--border-color-strong);
+    font-size: var(--font-size-base);
+}
+
+.grandRow dt {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-main);
+}
+
+.grandRow dd {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-md);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--border-color);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media print {
+    :global(body *) {
+        visibility: hidden;
+    }
+
+    .sheet,
+    .sheet * {
+        visibility: visible;
+    }
+
+    .sheet.sheet {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+        overflow: visible;
+        border: none;
+        box-shadow: none;
+        animation: none;
+    }
+
+    .sheet :global(button) {
+        display: none !important;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .lineScroll {
+        overflow: visible;
+    }
+}
