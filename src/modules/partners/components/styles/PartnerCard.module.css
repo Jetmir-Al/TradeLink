@@ -1,0 +1,169 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.card[data-status='on-hold'] {
+    border-style: dashed;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.02em;
+    background-color: color-mix(in srgb, var(--color-accent) 12%, var(--bg-surface));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-accent);
+}
+
+.card[data-status='pending'] .monogram {
+    background-color: var(--status-warning-bg);
+    border-color: var(--status-warning-border);
+    color: var(--status-warning-text);
+}
+
+.card[data-status='on-hold'] .monogram {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+.identity {
+    flex: 1;
+    min-inline-size: 0;
+}
+
+.name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    line-height: var(--line-height-tight);
+    overflow-wrap: break-word;
+}
+
+.region {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    margin-block-start: var(--space-2xs);
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    flex: 1;
+}
+
+.metric {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-app);
+    min-inline-size: 0;
+}
+
+.metric dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+    margin-block-end: var(--space-2xs);
+    white-space: nowrap;
+}
+
+.metricIcon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.metric dd {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding-block-start: var(--space-sm);
+    border-block-start: 1px solid var(--border-color);
+}
+
+.moreButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-inline-start: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.moreButton:hover {
+    border-color: var(--border-color-hover);
+    color: var(--text-main);
+}
+
+.moreButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.menuItem {
+    gap: var(--space-xs);
+}
+
+.menuItem svg {
+    flex-shrink: 0;
+    color: var(--text-subtle);
+}
+
+.dangerItem {
+    color: var(--status-danger-text);
+}
+
+.dangerItem svg {
+    color: var(--status-danger-text);
+}
+
+.dangerItem[data-highlighted] {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-text);
+}
