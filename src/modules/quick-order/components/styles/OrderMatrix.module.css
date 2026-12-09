@@ -1,0 +1,237 @@
+.wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-inline-size: 0;
+}
+
+.scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+}
+
+.scroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.table {
+    inline-size: 100%;
+    min-inline-size: 56rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--font-size-sm);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface-hover);
+    border-block-end: 1px solid var(--border-color);
+    padding: var(--grid-cell-padding);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: middle;
+    block-size: var(--grid-row-height);
+}
+
+.table tbody tr:last-child td {
+    border-block-end: none;
+}
+
+.table tbody tr:hover td {
+    background-color: var(--bg-surface-hover);
+}
+
+.rowInvalid td {
+    background-color: color-mix(in srgb, var(--status-danger-bg) 45%, transparent);
+}
+
+.indexCol {
+    inline-size: 2.5rem;
+    color: var(--text-subtle);
+    text-align: center;
+}
+
+.skuCell {
+    inline-size: 11rem;
+}
+
+.descCell {
+    min-inline-size: 13rem;
+}
+
+.descName {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.descPack {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.dash {
+    color: var(--text-subtle);
+}
+
+.numCol {
+    text-align: end;
+    white-space: nowrap;
+}
+
+.priceButton {
+    cursor: help;
+    border-block-end: 1px dashed var(--border-color-strong);
+    padding-block-end: 1px;
+}
+
+.priceButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.tierTip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-inline-size: 11rem;
+    line-height: var(--line-height-body);
+}
+
+.tierTitle {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-inverse);
+    margin-block-end: var(--space-2xs);
+}
+
+.tierRow {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--font-size-xs);
+    color: color-mix(in srgb, var(--text-inverse) 78%, transparent);
+}
+
+.tierValue {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-inverse);
+}
+
+.qtyCol {
+    inline-size: 8.5rem;
+}
+
+.qtyWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+}
+
+.qtyInput {
+    inline-size: 4.5rem;
+    height: 2rem;
+    padding-inline: var(--space-2xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    text-align: end;
+}
+
+.qtyInput:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.qtyInput:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.qtyInvalid {
+    border-color: var(--status-warning-text);
+}
+
+.qtyInvalid:focus-visible {
+    border-color: var(--status-warning-text);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-warning-text) 20%, transparent);
+}
+
+.moqHint {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    white-space: nowrap;
+}
+
+.issueWarning {
+    display: inline-flex;
+    color: var(--status-warning-text);
+    cursor: help;
+}
+
+.issueDanger {
+    display: inline-flex;
+    color: var(--status-danger-text);
+    cursor: help;
+}
+
+.removeCol {
+    inline-size: 2.75rem;
+    text-align: center;
+}
+
+.removeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-subtle);
+    cursor: pointer;
+}
+
+.removeButton:hover {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-text);
+}
+
+.removeButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.addRow {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

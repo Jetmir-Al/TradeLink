@@ -1,0 +1,108 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.heading {
+    min-inline-size: 0;
+}
+
+.eyebrow {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    margin-block-end: var(--space-2xs);
+}
+
+.title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-main);
+    line-height: var(--line-height-tight);
+}
+
+.subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-block-start: var(--space-2xs);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.success {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--status-success-border);
+    border-radius: var(--radius-md);
+    background-color: var(--status-success-bg);
+}
+
+.successIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--status-success-text);
+    color: var(--text-inverse);
+}
+
+.successBody {
+    flex: 1;
+    min-inline-size: 0;
+}
+
+.successTitle {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--status-success-text);
+}
+
+.successText {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 70fr) minmax(0, 30fr);
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+@media (max-width: 64rem) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 40rem) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .success {
+        flex-wrap: wrap;
+    }
+}

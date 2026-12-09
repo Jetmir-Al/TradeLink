@@ -1,0 +1,117 @@
+.dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface-hover);
+}
+
+.metaRow {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+}
+
+.metaRow dt {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.metaRow dd {
+    color: var(--text-main);
+    text-align: end;
+}
+
+.linesWrap {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: auto;
+    max-block-size: 14rem;
+}
+
+.lines {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.lines th {
+    position: sticky;
+    top: 0;
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    padding: var(--space-2xs) var(--space-xs);
+    background-color: var(--bg-surface-hover);
+    border-block-end: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.lines td {
+    padding: var(--space-2xs) var(--space-xs);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.lines tbody tr:last-child td {
+    border-block-end: none;
+}
+
+.num {
+    text-align: end;
+    white-space: nowrap;
+}
+
+.totals {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    font-size: var(--font-size-sm);
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    color: var(--text-muted);
+}
+
+.discount {
+    color: var(--status-success-text);
+}
+
+.grand {
+    padding-block-start: var(--space-2xs);
+    border-block-start: 1px solid var(--border-color);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    font-size: var(--font-size-base);
+}
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    margin-block-start: var(--space-2xs);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

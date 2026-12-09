@@ -1,0 +1,91 @@
+.input {
+    inline-size: 100%;
+    min-inline-size: 7.5rem;
+    height: var(--grid-row-height);
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+}
+
+.input::placeholder {
+    color: var(--text-subtle);
+    font-family: var(--font-family-sans);
+}
+
+.input:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.inputInvalid {
+    border-color: var(--status-danger-text);
+}
+
+.inputInvalid:focus-visible {
+    border-color: var(--status-danger-text);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-danger-text) 20%, transparent);
+}
+
+.content {
+    inline-size: max(var(--radix-popover-trigger-width), 21rem);
+    max-inline-size: min(90vw, 26rem);
+    max-block-size: 18rem;
+    overflow-y: auto;
+    padding: var(--space-2xs);
+    z-index: 55;
+}
+
+.content > svg {
+    display: none;
+}
+
+.option {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-xs);
+    row-gap: 0;
+    align-items: baseline;
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.option[data-active='true'] {
+    background-color: var(--bg-surface-hover);
+}
+
+.optionSku {
+    font-size: var(--font-size-xs);
+    color: var(--color-accent);
+}
+
+.optionName {
+    font-size: var(--font-size-sm);
+    color: var(--text-main);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.optionMeta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.stockOk {
+    margin-inline-start: auto;
+    color: var(--status-success-text);
+}
+
+.stockLow {
+    margin-inline-start: auto;
+    color: var(--status-warning-text);
+}
