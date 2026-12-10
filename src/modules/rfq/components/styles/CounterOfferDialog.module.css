@@ -1,0 +1,136 @@
+.sheet.sheet {
+    max-width: min(38rem, calc(100vw - var(--space-xl)));
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-block-start: var(--space-md);
+}
+
+.lines {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+}
+
+.line + .line {
+    border-block-start: 1px solid var(--border-color);
+}
+
+.lineInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+}
+
+.lineName {
+    font-size: var(--font-size-sm);
+    color: var(--text-main);
+}
+
+.lineMeta {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.priceField {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    flex-shrink: 0;
+}
+
+.priceLabel {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.priceInput {
+    inline-size: 7.5rem;
+    height: 2rem;
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+
+.priceInput:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.error {
+    font-size: var(--font-size-xs);
+    color: var(--status-danger-text);
+}
+
+.noteLabel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.noteText {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.noteArea {
+    inline-size: 100%;
+    padding: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+    font-family: inherit;
+    line-height: var(--line-height-body);
+    resize: vertical;
+}
+
+.noteArea::placeholder {
+    color: var(--text-subtle);
+}
+
+.noteArea:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.total {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-xs);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--border-color);
+}

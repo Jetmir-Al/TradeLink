@@ -1,0 +1,213 @@
+.sheet.sheet {
+    max-width: min(46rem, calc(100vw - var(--space-xl)));
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-block-start: var(--space-md);
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: var(--space-sm);
+}
+
+.lines {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.linesLegend {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    padding-inline: var(--space-2xs);
+}
+
+.linesHint {
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    font-style: italic;
+}
+
+.lineHead {
+    display: grid;
+    grid-template-columns: 9rem 1fr 5rem 7.5rem 1.75rem;
+    gap: var(--space-xs);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+}
+
+.lineRow {
+    display: grid;
+    grid-template-columns: 9rem 1fr 5rem 7.5rem 1.75rem;
+    gap: var(--space-xs);
+    align-items: center;
+}
+
+.lineSelect,
+.lineInput {
+    inline-size: 100%;
+    height: 2rem;
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+}
+
+.lineSelect {
+    cursor: pointer;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+}
+
+.lineSelect:disabled {
+    color: var(--text-subtle);
+    cursor: not-allowed;
+}
+
+.lineInput::placeholder {
+    color: var(--text-subtle);
+}
+
+.lineSelect:focus-visible,
+.lineInput:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.lineNum {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+
+.removeLine {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-subtle);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.removeLine:hover:not(:disabled) {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-text);
+}
+
+.removeLine:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.removeLine:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.lineMeta {
+    grid-column: 1 / -1;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    margin-block-start: calc(-1 * var(--space-2xs));
+}
+
+.linesFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-2xs);
+}
+
+.linesTotal {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.linesError {
+    font-size: var(--font-size-xs);
+    color: var(--status-danger-text);
+}
+
+.notesLabel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.notesText {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.notesArea {
+    inline-size: 100%;
+    padding: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+    font-family: inherit;
+    line-height: var(--line-height-body);
+    resize: vertical;
+}
+
+.notesArea::placeholder {
+    color: var(--text-subtle);
+}
+
+.notesArea:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-xs);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--border-color);
+}
+
+@media (width < 40rem) {
+    .lineHead {
+        display: none;
+    }
+
+    .lineRow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lineSelect {
+        grid-column: 1 / -1;
+    }
+
+    .removeLine {
+        justify-self: end;
+    }
+}
