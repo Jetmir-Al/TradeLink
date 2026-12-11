@@ -1,0 +1,110 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.cardHeader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.cardTitle {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.cardText {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: var(--space-md);
+}
+
+.hub {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-app);
+}
+
+.hub[data-default] {
+    border-color: var(--status-success-border);
+    background-color: color-mix(in srgb, var(--status-success-bg) 40%, var(--bg-surface));
+}
+
+.hubHeader {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-2xs);
+}
+
+.hubIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--color-accent) 12%, var(--bg-surface));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-accent);
+}
+
+.hubTitle {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+    flex: 1;
+    min-inline-size: 0;
+}
+
+.hubAddress {
+    font-size: var(--font-size-sm);
+    color: var(--text-main);
+}
+
+.hubContact {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.hubActions {
+    margin-block-start: auto;
+    padding-block-start: var(--space-sm);
+}
+
+.defaultNote {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--status-success-text);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

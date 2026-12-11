@@ -1,0 +1,232 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.cardHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.cardTitle {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.cardText {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-block-start: var(--space-2xs);
+}
+
+.tableScroll {
+    container-type: inline-size;
+    container-name: team-table;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.tableScroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.table {
+    inline-size: 100%;
+    min-inline-size: 40rem;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.table thead th {
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface-hover);
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.table tbody td,
+.table tbody th {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-align: start;
+    font-weight: var(--font-weight-regular);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+    border-block-end: none;
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+    background-color: var(--bg-surface-hover);
+}
+
+.rowHead {
+    white-space: nowrap;
+}
+
+.memberName {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-main);
+}
+
+.memberEmail {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+}
+
+.actionsCell {
+    inline-size: 3rem;
+    text-align: end !important;
+}
+
+.removeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.removeButton:hover {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-text);
+}
+
+.removeButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.inviteForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-block-start: var(--space-md);
+}
+
+.inviteActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-xs);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--border-color);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container team-table (width < 40rem) {
+    .table {
+        min-inline-size: 0;
+        --label-2: 'Role';
+        --label-3: 'Approval Limit';
+        --label-4: 'Status';
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table,
+    .table tbody,
+    .table tbody tr,
+    .table tbody td,
+    .table tbody th {
+        display: block;
+    }
+
+    .table tbody tr {
+        position: relative;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        margin: var(--space-xs);
+        overflow: clip;
+    }
+
+    .table tbody th.rowHead {
+        background-color: var(--bg-surface-hover);
+        border-block-end: 1px solid var(--border-color);
+        padding-inline-end: calc(var(--space-xl) + var(--space-xs));
+    }
+
+    .table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody tr td:last-child {
+        border-block-end: none;
+    }
+
+    .table tbody td:nth-child(2)::before {
+        content: var(--label-2) ': ';
+    }
+
+    .table tbody td:nth-child(3)::before {
+        content: var(--label-3) ': ';
+    }
+
+    .table tbody td:nth-child(4)::before {
+        content: var(--label-4) ': ';
+    }
+
+    .table tbody td::before {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    .table tbody td.actionsCell {
+        position: absolute;
+        top: var(--space-2xs);
+        inset-inline-end: var(--space-2xs);
+        inline-size: auto;
+        padding: var(--space-2xs);
+        border-block-end: none;
+        background: transparent !important;
+    }
+
+    .table tbody td.actionsCell::before {
+        content: none;
+    }
+}
