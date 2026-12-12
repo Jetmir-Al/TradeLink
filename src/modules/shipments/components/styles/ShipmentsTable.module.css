@@ -1,0 +1,426 @@
+.tableScroll {
+    container-type: inline-size scroll-state;
+    container-name: shipments-table;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+}
+
+.tableScroll:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.tableScroll::before,
+.tableScroll::after {
+    content: '';
+    display: block;
+    position: sticky;
+    inset-inline: 0;
+    height: var(--space-md);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tableScroll::before {
+    top: 0;
+    margin-block-end: calc(-1 * var(--space-md));
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+.tableScroll::after {
+    bottom: 0;
+    margin-block-start: calc(-1 * var(--space-md));
+    background: linear-gradient(to top, color-mix(in srgb, var(--text-main) 14%, transparent), transparent);
+}
+
+@container shipments-table scroll-state(scrollable: block-start) {
+    .tableScroll::before {
+        opacity: 1;
+    }
+}
+
+@container shipments-table scroll-state(scrollable: block-end) {
+    .tableScroll::after {
+        opacity: 1;
+    }
+}
+
+@supports not (container-type: scroll-state) {
+    @supports (animation-timeline: scroll()) {
+        .tableScroll::before {
+            animation: shipmentsShadowTop linear both;
+            animation-timeline: scroll(block self);
+            animation-range: 0 3rem;
+        }
+
+        .tableScroll::after {
+            animation: shipmentsShadowBottom linear both;
+            animation-timeline: scroll(block self);
+            animation-range: calc(100% - 3rem) 100%;
+        }
+    }
+}
+
+@keyframes shipmentsShadowTop {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shipmentsShadowBottom {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.table {
+    inline-size: 100%;
+    min-inline-size: 62rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--font-size-sm);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: start;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border-block-end: 1px solid var(--border-color);
+    padding: var(--grid-cell-padding);
+    white-space: nowrap;
+}
+
+.table thead th:has(> button) {
+    padding: 0;
+}
+
+.sortButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    padding: var(--grid-cell-padding);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sortButton:hover {
+    color: var(--text-main);
+}
+
+.sortButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+.sortNeutral {
+    color: var(--text-subtle);
+    flex-shrink: 0;
+}
+
+.sortActive {
+    display: none;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: rotate 0.15s ease;
+}
+
+.table thead th[aria-sort] .sortNeutral {
+    display: none;
+}
+
+.table thead th[aria-sort] .sortActive {
+    display: inline;
+}
+
+.table thead th[aria-sort='ascending'] .sortActive {
+    rotate: 180deg;
+}
+
+.table thead th[aria-sort] {
+    color: var(--color-accent);
+}
+
+.table tbody td,
+.table tbody th {
+    padding: var(--grid-cell-padding);
+    border-block-end: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-align: start;
+    font-weight: var(--font-weight-regular);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+    border-block-end: none;
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+    background-color: var(--bg-surface-hover);
+}
+
+.numCol {
+    text-align: end !important;
+    white-space: nowrap;
+}
+
+.numCol .sortButton {
+    justify-content: flex-end;
+}
+
+.rowHead {
+    white-space: nowrap;
+}
+
+.shipmentButton {
+    display: block;
+    padding: 0;
+    font: inherit;
+    color: var(--color-accent);
+    cursor: pointer;
+    text-align: start;
+}
+
+.shipmentButton:hover {
+    text-decoration: underline;
+}
+
+.shipmentButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.subtext {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-subtle);
+    font-weight: var(--font-weight-regular);
+    max-inline-size: 15rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.carrierName {
+    display: block;
+    white-space: nowrap;
+}
+
+.trackingRow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+}
+
+.trackingNumber {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.copyButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-subtle);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copyButton:hover {
+    background-color: var(--bg-surface-active);
+    color: var(--color-accent);
+}
+
+.copyButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.unitsValue {
+    display: block;
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dateCell {
+    white-space: nowrap;
+}
+
+.dateValue {
+    display: block;
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.actionsCell {
+    inline-size: 3rem;
+}
+
+.actionGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    white-space: nowrap;
+}
+
+.menuTrigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.menuTrigger:hover,
+.menuTrigger[data-state='open'] {
+    background-color: var(--bg-surface-active);
+    color: var(--text-main);
+}
+
+.menuTrigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.menuItem {
+    gap: var(--space-xs);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container shipments-table (width < 56rem) {
+    .table {
+        min-inline-size: 0;
+        --label-2: 'Linked PO';
+        --label-3: 'Carrier';
+        --label-4: 'Fulfillment';
+        --label-5: 'Handling Units';
+        --label-6: 'ETA / Delivered';
+        --label-7: 'Status';
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table,
+    .table tbody,
+    .table tbody tr,
+    .table tbody td,
+    .table tbody th {
+        display: block;
+    }
+
+    .table tbody tr {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        margin: var(--space-xs);
+        overflow: clip;
+    }
+
+    .table tbody th.rowHead {
+        background-color: var(--bg-surface-hover);
+        border-block-end: 1px solid var(--border-color);
+    }
+
+    .table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        border-block-end: 1px solid var(--border-color);
+        text-align: end;
+    }
+
+    .table tbody tr td:last-child {
+        border-block-end: none;
+    }
+
+    .table tbody td:nth-child(2)::before {
+        content: var(--label-2) ': ';
+    }
+
+    .table tbody td:nth-child(3)::before {
+        content: var(--label-3) ': ';
+    }
+
+    .table tbody td:nth-child(4)::before {
+        content: var(--label-4) ': ';
+    }
+
+    .table tbody td:nth-child(5)::before {
+        content: var(--label-5) ': ';
+    }
+
+    .table tbody td:nth-child(6)::before {
+        content: var(--label-6) ': ';
+    }
+
+    .table tbody td:nth-child(7)::before {
+        content: var(--label-7) ': ';
+    }
+
+    .table tbody td::before {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    .table tbody td.actionsCell {
+        inline-size: auto;
+        justify-content: flex-end;
+    }
+
+    .table tbody td.actionsCell::before {
+        content: none;
+    }
+
+    .subtext {
+        max-inline-size: 12rem;
+    }
+}
